@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - EduSmart</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-brain"></i>
+                <span>EduSmart</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="login.html" class="nav-link" onclick="localStorage.removeItem('studentName')">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="dashboard-container">
+        <h1>Welcome, <span id="studentWelcome"></span>!</h1>
+        <div class="dashboard-cards">
+            <div class="dash-card glass" onclick="window.location.href='index.html#courses'">
+                <i class="fas fa-book-open"></i>
+                <span>Online Courses</span>
+            </div>
+            <div class="dash-card glass" onclick="window.location.href='index.html#materials'">
+                <i class="fas fa-file-pdf"></i>
+                <span>Study Materials</span>
+            </div>
+            <div class="dash-card glass" onclick="window.location.href='index.html#tools'">
+                <i class="fas fa-tools"></i>
+                <span>Tools</span>
+            </div>
+            <div class="dash-card glass" onclick="window.location.href='index.html#games'">
+                <i class="fas fa-gamepad"></i>
+                <span>Games</span>
+            </div>
+            <div class="dash-card glass" onclick="window.location.href='index.html#planner'">
+                <i class="fas fa-calendar"></i>
+                <span>Planner</span>
+            </div>
+            <div class="dash-card glass" onclick="window.location.href='index.html#community'">
+                <i class="fas fa-users"></i>
+                <span>Community</span>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

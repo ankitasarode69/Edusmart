@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSmart-AI Powered Learning Hub for Students</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Animation Libraries CDN -->
+    <!-- AOS (Animate On Scroll) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+    
+    <!-- Swiper.js -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.0.3/swiper-bundle.min.css" />
+    
+    <!-- Lottie Web -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles-slim@2.12.0/tsparticles.slim.bundle.min.js"></script>
+    
+    <!-- VanillaTilt.js for 3D card effects -->
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.0/dist/vanilla-tilt.min.js"></script>
+    
+    <!-- GSAP Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Swiper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11.0.3/swiper-bundle.min.js"></script>
+    
+    <!-- AOS (Animate On Scroll) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-brain"></i>
+                <span>EduSmart</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+                <li><a href="#courses" class="nav-link" data-section="courses">Courses</a></li>
+                <li><a href="#materials" class="nav-link" data-section="materials">Materials</a></li>
+                <li><a href="#tools" class="nav-link" data-section="tools">Tools</a></li>
+                <li><a href="#planner" class="nav-link" data-section="planner">Planner</a></li>
+                <li><a href="#community" class="nav-link" data-section="community">Community</a></li>
+                <li><a href="login.html" class="nav-link">Login</a></li>
+            </ul>
+            <div class="nav-icons">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <!-- Particles Background -->
+        <div id="tsparticles" class="particles-container"></div>
+        <!-- flying birds -->
+        <div class="bird-container">
+            <div class="bird"></div>
+            <div class="bird" style="animation-delay: 2s;"></div>
+            <div class="bird" style="animation-delay: 4s;"></div>
+        </div>
+        
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1500">
+            <h1 class="hero-title" data-aos="zoom-in" data-aos-delay="300">Learn Smarter, Not Harder</h1>
+            <h1 class="main-headline" data-aos="fade-up" data-aos-delay="400">EduSmart - Learn Smarter, Not Harder</h1>
+            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="400">AI Powered Learning Hub for Students</p>
+            <p class="hero-description" data-aos="fade-up" data-aos-delay="500">Access courses, study materials, learning tools, games, and community features—all in one clean platform EduSmart is a smart digital learning hub created for students.
+It offers online courses, board-wise study materials, and useful tools like study timers and flashcards.
+Interactive games and a study planner make learning fun and organized.
+Students can also connect with others, ask questions, and share knowledge in the community.</p>
+            <div class="hero-buttons" data-aos="fade-up" data-aos-delay="600">
+                <button class="btn btn-primary" onclick="scrollTo('courses')">
+                    <i class="fas fa-book"></i> Online Courses
+                </button>
+                <button class="btn btn-secondary" onclick="scrollTo('materials')">
+                    <i class="fas fa-file-pdf"></i> Study Materials
+                </button>
+                <button class="btn btn-primary" onclick="scrollTo('tools')">
+                    <i class="fas fa-tools"></i> Tools
+                </button>
+                <button class="btn btn-secondary" onclick="scrollTo('planner')">
+                    <i class="fas fa-calendar"></i> Study Planner
+                </button>
+            </div>
+        </div>
+        <div class="hero-image" data-aos="fade-left" data-aos-duration="1000">
+            <div class="floating-shapes">
+                <div class="shape shape-1" data-tilt></div>
+                <div class="shape shape-2" data-tilt></div>
+                <div class="shape shape-3" data-tilt></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Online Courses Section -->
+    <section id="courses" class="section courses-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up" data-aos-duration="800">
+                <h2>Explore Online Learning Platforms</h2>
+                <p>Access thousands of courses from top educational platforms</p>
+            </div>
+            
+            <!-- Swiper Slider for Courses -->
+            <div class="swiper coursesSwiper" data-aos="fade-up" data-aos-delay="200">
+                <div class="swiper-wrapper">
+                    <!-- Physics Wallah -->
+                    <div class="swiper-slide">
+                        <div class="course-card glass" data-tilt>
+                            <div class="course-logo">
+                                <i class="fas fa-book-open" style="color: #FF6B35;"></i>
+                            </div>
+                            <h3>Physics Wallah</h3>
+                            <p>Quality physics and math courses for all levels</p>
+                            <a href="physicswallah.onelink.me/ZAZB/PWAppWEb" target="_blank" class="btn btn-small">Visit Platform</a>
+                        </div>
+                    </div>
+
+                    <!-- Unacademy -->
+                    <div class="swiper-slide">
+                        <div class="course-card glass" data-tilt>
+                            <div class="course-logo">
+                                <i class="fas fa-chalkboard-user" style="color: #FF1744;"></i>
+                            </div>
+                            <h3>Unacademy</h3>
+                            <p>Live classes and courses from expert educators</p>
+                            <a href="https://www.unacademy.com" target="_blank" class="btn btn-small">Visit Platform</a>
+                        </div>
+                    </div>
+
+                    <!-- BYJU'S -->
+                    <div class="swiper-slide">
+                        <div class="course-card glass" data-tilt>
+                            <div class="course-logo">
+                                <i class="fas fa-brain" style="color: #1E88E5;"></i>
+                            </div>
+                            <h3>BYJU'S</h3>
+                            <p>Interactive learning app with personalized study programs</p>
+                            <a href="https://www.byjus.com" target="_blank" class="btn btn-small">Visit Platform</a>
+                        </div>
+                    </div>
+
+                    <!-- Vedantu -->
+                    <div class="swiper-slide">
+                        <div class="course-card glass" data-tilt>
+                            <div class="course-logo">
+                                <i class="fas fa-graduation-cap" style="color: #00C853;"></i>
+                            </div>
+                            <h3>Vedantu</h3>
+                            <p>Live online classes and doubt clearing sessions</p>
+                            <a href="https://www.vedantu.com" target="_blank" class="btn btn-small">Visit Platform</a>
+                        </div>
+                    </div>
+
+                    <!-- Topper -->
+                    <div class="swiper-slide">
+                        <div class="course-card glass" data-tilt>
+                            <div class="course-logo">
+                                <i class="fas fa-rocket" style="color: #FFB300;"></i>
+                            </div>
+                            <h3>Topper</h3>
+                            <p>Adaptive learning with practice tests and live classes</p>
+                            <a href="https://www.toppr.com" target="_blank" class="btn btn-small">Visit Platform</a>
+                        </div>
+                    </div>
+
+                    <!-- Coursera -->
+                    <div class="swiper-slide">
+                        <div class="course-card glass" data-tilt>
+                            <div class="course-logo">
+                                <i class="fas fa-laptop" style="color: #2196F3;"></i>
+                            </div>
+                            <h3>Coursera</h3>
+                            <p>University-level courses and professional certificates</p>
+                            <a href="https://www.coursera.org" target="_blank" class="btn btn-small">Visit Platform</a>
+                        </div>
+                    </div>
+
+                    <!-- Khan Academy -->
+                    <div class="swiper-slide">
+                        <div class="course-card glass" data-tilt>
+                            <div class="course-logo">
+                                <i class="fas fa-video" style="color: #9C27B0;"></i>
+                            </div>
+                            <h3>Khan Academy</h3>
+                            <p>Free learning videos and practice exercises</p>
+                            <a href="https://www.khanacademy.org" target="_blank" class="btn btn-small">Visit Platform</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Swiper Navigation -->
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Study Materials Section -->
+    <section id="materials" class="section materials-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up" data-aos-duration="800">
+                <h2>Study Materials</h2>
+                <p>Download and read study materials according to your standard and board</p>
+            </div>
+
+            <div id="materialsContent" data-aos="fade-up" data-aos-delay="200">
+                <!-- Step 1: Select Standard -->
+                <div id="stepStandard" class="materials-step active">
+                    <div class="step-header">
+                        <h3>Step 1: Select Your Standard</h3>
+                    </div>
+                    <div class="options-grid">
+                        <button class="option-btn glass" onclick="selectStandard('8')">8th Standard</button>
+                        <button class="option-btn glass" onclick="selectStandard('9')">9th Standard</button>
+                        <button class="option-btn glass" onclick="selectStandard('10')">10th Standard</button>
+                        <button class="option-btn glass" onclick="selectStandard('11')">11th Standard</button>
+                        <button class="option-btn glass" onclick="selectStandard('12')">12th Standard</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Select Board -->
+                <div id="stepBoard" class="materials-step" style="display: none;">
+                    <div class="step-header">
+                        <button class="back-btn" onclick="goBackMaterials('stepStandard')">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <h3>Step 2: Select Your Board</h3>
+                    </div>
+                    <div class="options-grid">
+                        <button class="option-btn glass" onclick="selectBoard('SSC')">SSC Board</button>
+                        <button class="option-btn glass" onclick="selectBoard('CBSE')">CBSE Board</button>
+                        <button class="option-btn glass" onclick="selectBoard('ICSE')">ICSE Board</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Select Language -->
+                <div id="stepLanguage" class="materials-step" style="display: none;">
+                    <div class="step-header">
+                        <button class="back-btn" onclick="goBackMaterials('stepBoard')">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <h3>Step 3: Select Language</h3>
+                    </div>
+                    <div class="options-grid">
+                        <button class="option-btn glass" onclick="selectLanguage('English')">English</button>
+                        <button class="option-btn glass" onclick="selectLanguage('Marathi')">Marathi</button>
+                        <button class="option-btn glass" onclick="selectLanguage('Hindi')">Hindi</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Select Subject -->
+                <div id="stepSubject" class="materials-step" style="display: none;">
+                    <div class="step-header">
+                        <button class="back-btn" onclick="goBackMaterials('stepLanguage')">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <h3>Step 4: Select Subject</h3>
+                    </div>
+                    <div class="subjects-list">
+                        <div class="subject-item glass" onclick="viewSubject('English')">
+                            <i class="fas fa-book"></i>
+                            <h4>English</h4>
+                            <p>Language & Literature</p>
+                        </div>
+                        <div class="subject-item glass" onclick="viewSubject('Marathi')">
+                            <i class="fas fa-book"></i>
+                            <h4>Marathi</h4>
+                            <p>Language & Literature</p>
+                        </div>
+                        <div class="subject-item glass" onclick="viewSubject('Science-1')">
+                            <i class="fas fa-flask"></i>
+                            <h4>Science 1</h4>
+                            <p>Physics & Chemistry</p>
+                        </div>
+                        <div class="subject-item glass" onclick="viewSubject('Science-2')">
+                            <i class="fas fa-flask"></i>
+                            <h4>Science 2</h4>
+                            <p>Biology</p>
+                        </div>
+                        <div class="subject-item glass" onclick="viewSubject('Math-1')">
+                            <i class="fas fa-calculator"></i>
+                            <h4>Math 1</h4>
+                            <p>Algebra & Geometry</p>
+                        </div>
+                        <div class="subject-item glass" onclick="viewSubject('Math-2')">
+                            <i class="fas fa-calculator"></i>
+                            <h4>Math 2</h4>
+                            <p>Trigonometry & Calculus</p>
+                        </div>
+                        <div class="subject-item glass" onclick="viewSubject('History')">
+                            <i class="fas fa-scroll"></i>
+                            <h4>History</h4>
+                            <p>World & National</p>
+                        </div>
+                        <div class="subject-item glass" onclick="viewSubject('Geography')">
+                            <i class="fas fa-map"></i>
+                            <h4>Geography</h4>
+                            <p>Physical & Political</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View Subject Materials -->
+                <div id="stepView" class="materials-step" style="display: none;">
+                    <div class="step-header">
+                        <button class="back-btn" onclick="goBackMaterials('stepSubject')">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <h3 id="subjectTitle">Subject Materials</h3>
+                    </div>
+                    <div class="materials-files">
+                        <div class="material-file glass">
+                            <div class="file-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="file-info">
+                                <h4>Chapter 1 - Introduction</h4>
+                                <p>Complete chapter notes and explanations</p>
+                            </div>
+                            <div class="file-actions">
+                                <button class="btn-icon" title="Download PDF">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="btn-icon" title="Read Online">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="material-file glass">
+                            <div class="file-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="file-info">
+                                <h4>Chapter 2 - Key Concepts</h4>
+                                <p>Important formulas, definitions, and examples</p>
+                            </div>
+                            <div class="file-actions">
+                                <button class="btn-icon" title="Download PDF">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="btn-icon" title="Read Online">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="material-file glass">
+                            <div class="file-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="file-info">
+                                <h4>Practice Problems</h4>
+                                <p>Questions with solutions for practice</p>
+                            </div>
+                            <div class="file-actions">
+                                <button class="btn-icon" title="Download PDF">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="btn-icon" title="Read Online">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="material-file glass">
+                            <div class="file-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="file-info">
+                                <h4>Quick Summary</h4>
+                                <p>One-page summary of all important points</p>
+                            </div>
+                            <div class="file-actions">
+                                <button class="btn-icon" title="Download PDF">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="btn-icon" title="Read Online">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Tools Section -->
+    <section id="tools" class="section tools-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up" data-aos-duration="800">
+                <h2>Learning Tools</h2>
+                <p>Powerful tools to boost your learning efficiency</p>
+            </div>
+            <div class="tools-grid">
+                <!-- Study Timer -->
+                <div class="tool-card glass" data-tilt onclick="openTool('timer')" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="tool-icon">
+                        <i class="fas fa-hourglass-end"></i>
+                    </div>
+                    <h3>Study Timer</h3>
+                    <p>Pomodoro technique for focused study sessions</p>
+                    <span class="view-btn">Open Tool <i class="fas fa-arrow-right"></i></span>
+                </div>
+
+                <!-- Calculator -->
+                <div class="tool-card glass" data-tilt onclick="openTool('calculator')" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="tool-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Calculator</h3>
+                    <p>Advanced calculator for math problems</p>
+                    <span class="view-btn">Open Tool <i class="fas fa-arrow-right"></i></span>
+                </div>
+
+                <!-- Notes Creator -->
+                <div class="tool-card glass" data-tilt onclick="openTool('notes')" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="tool-icon">
+                        <i class="fas fa-sticky-note"></i>
+                    </div>
+                    <h3>Notes Creator</h3>
+                    <p>Create and organize your study notes</p>
+                    <span class="view-btn">Open Tool <i class="fas fa-arrow-right"></i></span>
+                </div>
+
+                <!-- Flashcard Generator -->
+                <div class="tool-card glass" data-tilt onclick="openTool('flashcards')" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="tool-icon">
+                        <i class="fas fa-cards-blank"></i>
+                    </div>
+                    <h3>Flashcard Generator</h3>
+                    <p>Create flashcards for quick learning</p>
+                    <span class="view-btn">Open Tool <i class="fas fa-arrow-right"></i></span>
+                </div>
+
+                <!-- Quick Summary Generator -->
+                <div class="tool-card glass" data-tilt onclick="openTool('summary')" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="tool-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Summary Generator</h3>
+                    <p>Generate concise summaries of your notes</p>
+                    <span class="view-btn">Open Tool <i class="fas fa-arrow-right"></i></span>
+                </div>
+
+                <!-- Educational Games -->
+                <div class="tool-card glass" data-tilt onclick="scrollTo('games')" data-aos="zoom-in" data-aos-delay="600">
+                    <div class="tool-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Learning Games</h3>
+                    <p>Make learning fun with interactive games</p>
+                    <span class="view-btn">View Games <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section id="games" class="section games-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up" data-aos-duration="800">
+                <h2>Learning Games</h2>
+                <p>Make learning fun and engaging with our interactive games</p>
+            </div>
+            <div class="games-grid">
+                <!-- Math Quiz -->
+                <div class="game-card glass" data-tilt onclick="launchGame('mathQuiz')" data-aos="flip-left" data-aos-delay="100">
+                    <div class="game-icon">
+                        <i class="fas fa-dice-d6"></i>
+                    </div>
+                    <h3>Math Quiz</h3>
+                    <p>Test your math skills with challenging problems</p>
+                    <div class="game-stats">
+                        <span><i class="fas fa-star"></i> 4.5/5</span>
+                    </div>
+                    <button class="btn btn-small">Play Now</button>
+                </div>
+
+                <!-- Science Puzzle -->
+                <div class="game-card glass" data-tilt onclick="launchGame('sciencePuzzle')" data-aos="flip-left" data-aos-delay="200">
+                    <div class="game-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h3>Science Puzzle</h3>
+                    <p>Solve science puzzles and learn concepts</p>
+                    <div class="game-stats">
+                        <span><i class="fas fa-star"></i> 4.7/5</span>
+                    </div>
+                    <button class="btn btn-small">Play Now</button>
+                </div>
+
+                <!-- Periodic Table Game -->
+                <div class="game-card glass" data-tilt onclick="launchGame('periodicTable')" data-aos="flip-left" data-aos-delay="300">
+                    <div class="game-icon">
+                        <i class="fas fa-flask-vial"></i>
+                    </div>
+                    <h3>Periodic Table</h3>
+                    <p>Learn elements with an interactive periodic table</p>
+                    <div class="game-stats">
+                        <span><i class="fas fa-star"></i> 4.6/5</span>
+                    </div>
+                    <button class="btn btn-small">Play Now</button>
+                </div>
+
+                <!-- Memory Game -->
+                <div class="game-card glass" data-tilt onclick="launchGame('memory')" data-aos="flip-left" data-aos-delay="400">
+                    <div class="game-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Memory Card Game</h3>
+                    <p>Improve memory with matching card games</p>
+                    <div class="game-stats">
+                        <span><i class="fas fa-star"></i> 4.8/5</span>
+                    </div>
+                    <button class="btn btn-small">Play Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Study Planner Section -->
+    <section id="planner" class="section planner-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up" data-aos-duration="800">
+                <h2>Study Planner</h2>
+                <p>Organize your studies and track your progress</p>
+            </div>
+
+            <div class="planner-container">
+                <!-- Calendar -->
+                <div class="calendar-section glass" data-aos="fade-right" data-aos-delay="200">
+                    <div class="calendar-header">
+                        <button class="month-nav" onclick="previousMonth()">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <h3 id="monthYear"></h3>
+                        <button class="month-nav" onclick="nextMonth()">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div id="calendar"></div>
+                </div>
+
+                <!-- Study Schedule -->
+                <div class="schedule-section glass" data-aos="fade-left" data-aos-delay="200">
+                    <div class="schedule-header">
+                        <h3>Today's Schedule</h3>
+                        <button class="btn btn-small" onclick="openAddSchedule()">
+                            <i class="fas fa-plus"></i> Add Task
+                        </button>
+                    </div>
+                    <div id="scheduleList" class="schedule-list"></div>
+                </div>
+            </div>
+
+            <!-- Progress Tracking -->
+            <div class="progress-section glass" data-aos="fade-up" data-aos-delay="400">
+                <h3>Progress Tracking</h3>
+                <div class="progress-stats">
+                    <div class="progress-item" data-aos="fade-up" data-aos-delay="500">
+                        <h4>Study Hours This Week</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%"></div>
+                        </div>
+                        <p>13/20 hours</p>
+                    </div>
+                    <div class="progress-item" data-aos="fade-up" data-aos-delay="600">
+                        <h4>Subjects Studied</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 80%"></div>
+                        </div>
+                        <p>4/5 subjects</p>
+                    </div>
+                    <div class="progress-item" data-aos="fade-up" data-aos-delay="700">
+                        <h4>Tasks Completed</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 70%"></div>
+                        </div>
+                        <p>7/10 tasks</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community" class="section community-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up" data-aos-duration="800">
+                <h2>Student Community</h2>
+                <p>Connect with other students, ask questions, and share resources</p>
+            </div>
+
+            <div class="community-container">
+                <!-- Post Creator -->
+                <div class="post-creator glass" data-aos="fade-up" data-aos-delay="200">
+                    <div class="creator-header">
+                        <img src="https://via.placeholder.com/40" alt="Avatar" class="avatar">
+                        <input type="text" placeholder="Ask a question or share a resource..." class="creator-input">
+                    </div>
+                    <div class="creator-actions">
+                        <button class="btn btn-small" onclick="openPostCreator()">
+                            <i class="fas fa-pen"></i> Post
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Posts Feed -->
+                <div id="postsFeed" class="posts-feed">
+                    <!-- Sample Post -->
+                    <div class="post glass">
+                        <div class="post-header">
+                            <div class="post-user">
+                                <img src="https://via.placeholder.com/40" alt="Avatar" class="avatar">
+                                <div class="user-info">
+                                    <h4>Priya Kumar</h4>
+                                    <span class="timestamp">2 hours ago</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="post-content">
+                            <p>Can someone explain how to solve quadratic equations using the discriminant method?</p>
+                        </div>
+                        <div class="post-actions">
+                            <button class="action-btn">
+                                <i class="fas fa-thumbs-up"></i> <span>12</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-comment"></i> <span>5</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-share"></i> Share
+                            </button>
+                        </div>
+                        <div class="post-comments">
+                            <div class="comment">
+                                <div class="comment-user">
+                                    <strong>Raj Singh</strong>
+                                    <span class="timestamp">1 hour ago</span>
+                                </div>
+                                <p>Great question! The discriminant is calculated using b²-4ac, and it helps determine the nature of roots...</p>
+                                <button class="btn-link">Reply</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sample Post -->
+                    <div class="post glass">
+                        <div class="post-header">
+                            <div class="post-user">
+                                <img src="https://via.placeholder.com/40" alt="Avatar" class="avatar">
+                                <div class="user-info">
+                                    <h4>Arjun Patel</h4>
+                                    <span class="timestamp">4 hours ago</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="post-content">
+                            <p>Sharing my notes on Photosynthesis for Biology. Hope it helps everyone! 📚</p>
+                        </div>
+                        <div class="post-actions">
+                            <button class="action-btn">
+                                <i class="fas fa-thumbs-up"></i> <span>28</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-comment"></i> <span>8</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-share"></i> Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <!-- Study Timer Modal -->
+    <div id="timerModal" class="modal">
+        <div class="modal-content glass">
+            <button class="close-btn" onclick="closeTool()">&times;</button>
+            <h2>Study Timer - Pomodoro Technique</h2>
+            <div class="timer-container">
+                <div class="timer-display">
+                    <div class="timer-circle">
+                        <div class="timer-text">
+                            <span id="timerMinutes">25</span>:<span id="timerSeconds">00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="timer-controls">
+                    <button class="btn btn-primary" id="startBtn" onclick="startTimer()">
+                        <i class="fas fa-play"></i> Start
+                    </button>
+                    <button class="btn btn-secondary" id="pauseBtn" onclick="pauseTimer()" style="display: none;">
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button class="btn btn-secondary" onclick="resetTimer()">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+                <div class="timer-settings">
+                    <label>Study Time (minutes): <input type="number" id="studyTime" value="25" min="1" max="60"></label>
+                    <label>Break Time (minutes): <input type="number" id="breakTime" value="5" min="1" max="30"></label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calculator Modal -->
+    <div id="calculatorModal" class="modal">
+        <div class="modal-content glass">
+            <button class="close-btn" onclick="closeTool()">&times;</button>
+            <h2>Calculator</h2>
+            <div class="calculator">
+                <input type="text" id="calcDisplay" class="calc-display" readonly>
+                <div class="calc-buttons">
+                    <button onclick="appendToCalc('7')">7</button>
+                    <button onclick="appendToCalc('8')">8</button>
+                    <button onclick="appendToCalc('9')">9</button>
+                    <button onclick="appendToCalc('/')" class="operator">/</button>
+                    <button onclick="appendToCalc('4')">4</button>
+                    <button onclick="appendToCalc('5')">5</button>
+                    <button onclick="appendToCalc('6')">6</button>
+                    <button onclick="appendToCalc('*')" class="operator">*</button>
+                    <button onclick="appendToCalc('1')">1</button>
+                    <button onclick="appendToCalc('2')">2</button>
+                    <button onclick="appendToCalc('3')">3</button>
+                    <button onclick="appendToCalc('-')" class="operator">-</button>
+                    <button onclick="appendToCalc('0')">0</button>
+                    <button onclick="appendToCalc('.')">.</button>
+                    <button onclick="calculateResult()" class="equals">=</button>
+                    <button onclick="appendToCalc('+')" class="operator">+</button>
+                </div>
+                <button onclick="clearCalc()" class="btn btn-secondary">Clear</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notes Modal -->
+    <div id="notesModal" class="modal">
+        <div class="modal-content glass">
+            <button class="close-btn" onclick="closeTool()">&times;</button>
+            <h2>Notes Creator</h2>
+            <div class="notes-container">
+                <div class="notes-input">
+                    <input type="text" id="noteTitle" placeholder="Note Title" class="note-title-input">
+                    <textarea id="noteContent" placeholder="Write your notes here..." class="note-content"></textarea>
+                    <div class="notes-actions">
+                        <button class="btn btn-primary" onclick="saveNote()">
+                            <i class="fas fa-save"></i> Save Note
+                        </button>
+                        <button class="btn btn-secondary" onclick="clearNote()">
+                            <i class="fas fa-eraser"></i> Clear
+                        </button>
+                    </div>
+                </div>
+                <div id="notesList" class="notes-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flashcards Modal -->
+    <div id="flashcardsModal" class="modal">
+        <div class="modal-content glass">
+            <button class="close-btn" onclick="closeTool()">&times;</button>
+            <h2>Flashcard Generator</h2>
+            <div class="flashcards-container">
+                <div class="flashcard-creator">
+                    <input type="text" id="flashcardQuestion" placeholder="Question/Term" class="flashcard-input">
+                    <input type="text" id="flashcardAnswer" placeholder="Answer/Definition" class="flashcard-input">
+                    <button class="btn btn-primary" onclick="addFlashcard()">
+                        <i class="fas fa-plus"></i> Add Card
+                    </button>
+                </div>
+                <div id="flashcardsList" class="flashcards-list"></div>
+                <div id="flashcardReview" class="flashcard-review" style="display: none;">
+                    <div class="flashcard-wrapper">
+                        <div id="flashcardDisplay" class="flashcard-item">
+                            <div class="card-content">
+                                <p id="cardText">Click to reveal answer</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-controls">
+                        <button class="btn btn-secondary" onclick="previousFlashcard()">
+                            <i class="fas fa-chevron-left"></i> Previous
+                        </button>
+                        <span id="cardCounter">1/5</span>
+                        <button class="btn btn-secondary" onclick="nextFlashcard()">
+                            Next <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Modal -->
+    <div id="summaryModal" class="modal">
+        <div class="modal-content glass">
+            <button class="close-btn" onclick="closeTool()">&times;</button>
+            <h2>Quick Summary Generator</h2>
+            <div class="summary-container">
+                <textarea id="summaryInput" placeholder="Paste your notes or text here..." class="summary-input"></textarea>
+                <div class="summary-controls">
+                    <button class="btn btn-primary" onclick="generateSummary()">
+                        <i class="fas fa-sparkles"></i> Generate Summary
+                    </button>
+                </div>
+                <div id="summaryOutput" class="summary-output" style="display: none;">
+                    <h3>Generated Summary</h3>
+                    <div id="summaryText"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Math Quiz Modal -->
+    <div id="mathQuizModal" class="modal">
+        <div class="modal-content glass game-modal">
+            <button class="close-btn" onclick="closeGameModal('mathQuizModal')">&times;</button>
+            <h2>Math Quiz Challenge</h2>
+            <!-- setup screen -->
+            <div id="mathQuizSetup">
+                <label for="mathDifficulty">Select Difficulty:</label>
+                <select id="mathDifficulty">
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+                <button class="btn btn-primary" onclick="startMathQuiz()">Start Quiz</button>
+            </div>
+            <!-- quiz screen -->
+            <div id="mathQuizGame" class="hidden">
+                <div id="mathTimer">Time: <span id="mathTime">00:00</span></div>
+                <div id="mathQuestion" class="quiz-question"></div>
+                <div id="mathOptions" class="options-grid"></div>
+                <div id="mathProgress">
+                    <div id="mathProgressBar"></div>
+                </div>
+                <div id="mathScore">Score: 0</div>
+            </div>
+            <!-- result screen -->
+            <div id="mathQuizResult" class="hidden">
+                <h3>Quiz Completed!</h3>
+                <p id="mathFinalScore"></p>
+                <p id="mathPerformance"></p>
+                <button class="btn btn-primary" onclick="closeGameModal('mathQuizModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Schedule Modal -->
+    <div id="scheduleModal" class="modal">
+        <div class="modal-content glass">
+            <button class="close-btn" onclick="closeScheduleModal()">&times;</button>
+            <h2>Add Study Task</h2>
+            <div class="schedule-form">
+                <input type="text" id="taskSubject" placeholder="Subject" class="form-input">
+                <input type="number" id="taskHours" placeholder="Hours" min="0.5" max="8" step="0.5" class="form-input">
+                <input type="time" id="taskTime" class="form-input">
+                <button class="btn btn-primary" onclick="addScheduleTask()">Add Task</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chatbot -->
+    <div id="chatbot" class="chatbot">
+        <button class="chatbot-toggle" onclick="toggleChatbot()">
+            <i class="fas fa-comments"></i>
+        </button>
+        <div class="chatbot-window glass" style="display: none;">
+            <div class="chatbot-header">
+                <h3>EduSmart Assistant</h3>
+                <button class="close-btn" onclick="closeChatbot()">&times;</button>
+            </div>
+            <div id="chatMessages" class="chat-messages">
+                <div class="message bot-message">
+                    <p>Hello! 👋 I'm your EduSmart Assistant. How can I help you today?</p>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Ask me anything..." class="chat-input" onkeypress="handleChatInput(event)">
+                <button onclick="sendChatMessage()" class="send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About EduSmart</h4>
+                <p>Your complete education companion for smarter learning and academic success.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#courses">Online Courses</a></li>
+                    <li><a href="#materials">Study Materials</a></li>
+                    <li><a href="#planner">Study Planner</a></li>
+                    <li><a href="#community">Community</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <p>Email: info@studyhub.com</p>
+                <p>Phone: +91-8765432100</p>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EduSmart. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
